@@ -484,7 +484,7 @@
       ]
    },
    "timezone": "",
-   "title": "RGW Sync Overview",
+   "title": "[COS-HA] RGW Sync Overview",
    "uid": "rgw-sync-overview",
    "version": 0
 }
