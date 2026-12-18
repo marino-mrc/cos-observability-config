@@ -1,4 +1,20 @@
 {
+  "__inputs": [],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.4.2"
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
   "annotations": {
     "list": [
       {
@@ -21,7 +37,6 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 60,
   "links": [],
   "panels": [
     {
@@ -58,6 +73,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -73,7 +89,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -105,14 +122,14 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.0.2",
+      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_write_ops{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_write_ops{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -125,7 +142,7 @@
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_read_ops{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_read_ops{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -171,6 +188,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -186,7 +204,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -218,14 +237,14 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.0.2",
+      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_write_bytes{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_write_bytes{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -238,7 +257,7 @@
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_read_bytes{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_read_bytes{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -284,6 +303,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -299,7 +319,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -331,14 +352,14 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.0.2",
+      "pluginVersion": "12.4.2",
       "targets": [
         {
           "datasource": {
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_write_latency_sum{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval]) / rate(ceph_rbd_write_latency_count{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_write_latency_sum{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval]) / rate(ceph_rbd_write_latency_count{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -351,7 +372,7 @@
             "uid": "${prometheusds}"
           },
           "editorMode": "code",
-          "expr": "rate(ceph_rbd_read_latency_sum{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval]) / rate(ceph_rbd_read_latency_count{image=\"$image\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
+          "expr": "rate(ceph_rbd_read_latency_sum{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval]) / rate(ceph_rbd_read_latency_count{image=\"${image:text}\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\",pool=\"$pool\"}[$__rate_interval])",
           "format": "time_series",
           "interval": "1m",
           "intervalFactor": 1,
@@ -366,17 +387,12 @@
   ],
   "preload": false,
   "refresh": "30s",
-  "schemaVersion": 41,
+  "schemaVersion": 42,
   "tags": [],
   "templating": {
     "list": [
       {
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
+        "current": {},
         "includeAll": true,
         "label": "Loki datasource",
         "multi": true,
@@ -388,12 +404,7 @@
         "type": "datasource"
       },
       {
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
+        "current": {},
         "includeAll": true,
         "label": "Prometheus datasource",
         "multi": true,
@@ -406,13 +417,7 @@
       },
       {
         "allValue": ".*",
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "definition": "label_values(up{juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_application=~\"$juju_application\"},juju_unit)",
         "includeAll": true,
         "label": "Juju unit",
@@ -425,17 +430,12 @@
         },
         "refresh": 1,
         "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       },
       {
         "allValue": ".*",
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "definition": "label_values(up{juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\"},juju_application)",
         "includeAll": true,
         "label": "Juju application",
@@ -448,17 +448,12 @@
         },
         "refresh": 1,
         "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       },
       {
         "allValue": ".*",
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "definition": "label_values(up{juju_model=~\"$juju_model\"},juju_model_uuid)",
         "includeAll": true,
         "label": "Juju model uuid",
@@ -471,17 +466,12 @@
         },
         "refresh": 1,
         "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       },
       {
         "allValue": ".*",
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "definition": "label_values(up,juju_model)",
         "includeAll": true,
         "label": "Juju model",
@@ -494,15 +484,12 @@
         },
         "refresh": 1,
         "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       },
       {
         "allValue": ".+",
-        "current": {
-          "text": "All",
-          "value": "$__all"
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "hide": 2,
         "includeAll": true,
         "label": "cluster",
@@ -512,18 +499,13 @@
         "query": "label_values(ceph_osd_metadata, cluster)",
         "refresh": 1,
         "regex": "(.*)",
+        "regexApplyTo": "value",
         "sort": 1,
         "type": "query"
       },
       {
         "allValue": ".+",
-        "current": {
-          "text": "All",
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": "${prometheusds}",
+        "current": {},
         "includeAll": true,
         "label": "job",
         "multi": true,
@@ -532,35 +514,44 @@
         "query": "label_values(ceph_osd_metadata{}, job)",
         "refresh": 1,
         "regex": "(.*)",
+        "regexApplyTo": "value",
         "sort": 1,
         "type": "query"
       },
       {
-        "current": {
-          "text": "cinder-ceph",
-          "value": "cinder-ceph"
+        "allowCustomValue": false,
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${prometheusds}"
         },
-        "datasource": "${prometheusds}",
         "includeAll": false,
+        "multi": false,
         "name": "pool",
         "options": [],
-        "query": "label_values(pool)",
+        "query": "query_result(group by (pool) (ceph_rbd_read_ops{pool!=\"\",image!=\"\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\"}))",
         "refresh": 1,
-        "regex": "",
+        "regex": "/pool=\"([^\"]+)\"/",
+        "regexApplyTo": "value",
+        "sort": 1,
         "type": "query"
       },
       {
-        "current": {
-          "text": "volume-972a343f-b93a-4ff3-b377-806a11bea488",
-          "value": "volume-972a343f-b93a-4ff3-b377-806a11bea488"
+        "allowCustomValue": false,
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${prometheusds}"
         },
-        "datasource": "${prometheusds}",
         "includeAll": false,
+        "multi": false,
         "name": "image",
         "options": [],
-        "query": "label_values(image)",
+        "query": "query_result(label_join(group by (pool, image) (ceph_rbd_read_ops{pool=\"$pool\",image!=\"\",job=~\"$job\",juju_application=~\"$juju_application\",juju_model=~\"$juju_model\",juju_model_uuid=~\"$juju_model_uuid\",juju_unit=~\"$juju_unit\"}), \"rbd_key\", \"/\", \"pool\", \"image\"))",
         "refresh": 1,
-        "regex": "",
+        "regex": "/rbd_key=\"(?<value>[^\"/]+\\/(?<text>[^\"]+))\"/",
+        "regexApplyTo": "value",
+        "sort": 1,
         "type": "query"
       }
     ]
@@ -570,8 +561,9 @@
     "to": "now"
   },
   "timepicker": {},
-  "timezone": "",
-  "title": "[COS-HA] RBD Details",
+  "timezone": "browser",
+  "title": "[COS-HA] RBD Details test",
   "uid": "295a5435-596c-4ccf-86f6-5284b0de21cf",
-  "version": 4
+  "version": 8,
+  "weekStart": ""
 }
